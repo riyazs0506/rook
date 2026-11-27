@@ -1,0 +1,171 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* ───────────────────────────────────────────────────────────
+   ROOK design tokens — from Rook-Brand-Kit.pdf (pages 05–06)
+   Ruby leads. Cream speaks on it. Cocoa & espresso carry fine
+   print. Linen is the paper of tags and labels.
+   ─────────────────────────────────────────────────────────── */
+@theme {
+  --color-ruby: #800102;
+  --color-box-ruby: #6b0406;
+  --color-cream: #fde7d2;
+  --color-linen: #f4e2d4;
+  --color-cocoa: #5e2c16;
+  --color-espresso: #3a1407;
+
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-heading: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-tamil: "Anek Tamil", "Montserrat", ui-sans-serif, system-ui, sans-serif;
+
+  /* Breakpoints (brief §3): xs 375 · sm 431 · md 768 · lg 1024 · xl 1280 · 2xl 1536 */
+  --breakpoint-xs: 23.4375rem;
+  --breakpoint-sm: 26.9375rem;
+
+  --radius-tag: 0.375rem;
+
+  --shadow-soft: 0 1px 2px rgb(58 20 7 / 0.06), 0 8px 24px -12px rgb(58 20 7 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(58 20 7 / 0.06), 0 20px 40px -20px rgb(58 20 7 / 0.35);
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* shadcn/ui tokens mapped onto the ROOK palette */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: #fde7d2;
+  --foreground: #3a1407;
+  --card: #fdf1e6;
+  --card-foreground: #3a1407;
+  --popover: #fef3e9;
+  --popover-foreground: #3a1407;
+  --primary: #800102;
+  --primary-foreground: #fde7d2;
+  --secondary: #f4e2d4;
+  --secondary-foreground: #3a1407;
+  --muted: #f4e2d4;
+  --muted-foreground: #6e4a38;
+  --accent: #f0d9c6;
+  --accent-foreground: #3a1407;
+  --destructive: #a1190f;
+  --border: rgb(58 20 7 / 0.12);
+  --input: rgb(58 20 7 / 0.18);
+  --ring: #800102;
+  --chart-1: #800102;
+  --chart-2: #c0723f;
+  --chart-3: #5e2c16;
+  --chart-4: #d9a77e;
+  --chart-5: #3a1407;
+  --sidebar: #f4e2d4;
+  --sidebar-foreground: #3a1407;
+  --sidebar-primary: #800102;
+  --sidebar-primary-foreground: #fde7d2;
+  --sidebar-accent: #ead2bf;
+  --sidebar-accent-foreground: #3a1407;
+  --sidebar-border: rgb(58 20 7 / 0.1);
+  --sidebar-ring: #800102;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream text-espresso font-sans antialiased;
+    font-weight: 500; /* Montserrat Medium for reading */
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1, h2, h3, h4 {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  :lang(ta), .tamil {
+    font-family: var(--font-tamil);
+    letter-spacing: 0;
+  }
+  ::selection {
+    background: var(--color-ruby);
+    color: var(--color-cream);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ruby);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
+
+@layer utilities {
+  .label-caps {
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    font-weight: 600;
+    font-size: 0.6875rem;
+  }
+  .pt-safe { padding-top: env(safe-area-inset-top); }
+  .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+  .pl-safe { padding-left: env(safe-area-inset-left); }
+  .pr-safe { padding-right: env(safe-area-inset-right); }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .tabular { font-variant-numeric: tabular-nums; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

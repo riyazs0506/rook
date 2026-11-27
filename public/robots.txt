@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /rook-studio
+Disallow: /checkout
+Disallow: /account
+
+Sitemap: https://www.yourrookdomain.com/sitemap.xml
